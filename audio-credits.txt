@@ -1,0 +1,21 @@
+APEX / SUZUKA   |   V8 engine recordings
+
+実車録音　Edvvc
+収録地　2010年 グッドウッド・フェスティバル・オブ・スピード
+録音者ページ　https://commons.wikimedia.org/wiki/User:Edvvc
+
+Williams-Cosworth FW32 (2010).ogg
+https://commons.wikimedia.org/wiki/File:Williams-Cosworth_FW32_(2010).ogg
+
+Ferrari F60 (2009).ogg
+https://commons.wikimedia.org/wiki/File:Ferrari_F60_(2009).ogg
+
+Brawn-Mercedes BGP 001 (2009).ogg
+https://commons.wikimedia.org/wiki/File:Brawn-Mercedes_BGP_001_(2009).ogg
+
+上記の録音から区間を抽出し、モノラル化、ピッチの安定化、帯域と音量の調整、ループの継ぎ目の処理を行いました。加工した6区間を v8.wav に収録しています。原録音と加工音源の利用条件はクリエイティブ・コモンズ 表示・継承 3.0 非移植です。
+
+Original recordings by Edvvc, released under Creative Commons Attribution-ShareAlike 3.0 Unported. The separate adapted recording bank v8.wav is distributed under the same licence. Excerpts were downmixed, resampled to a stable engine pitch, filtered, levelled, crossfaded into loops and assembled into one file. The playback examples use additional pitch, gain, effects and stereo mixing.
+
+CC BY-SA 3.0
+https://creativecommons.org/licenses/by-sa/3.0/
