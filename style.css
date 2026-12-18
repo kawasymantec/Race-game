@@ -361,3 +361,15 @@ dialog::backdrop{background:#02091296}
 @media(max-width:355px){
  #photo header #saveShot svg{display:none}
 }
+
+/* Six city camera positions, including the side elevation. */
+@media(max-width:824px){
+ .night #photo .shots nav:first-child{gap:4px}
+ .night #photo .shots nav:first-child button{font-size:12px;min-width:0;padding-inline:8px;white-space:nowrap}
+}
+@media(max-width:516px){
+ .night .shots{flex-direction:column-reverse;align-items:flex-end}
+ .night .shots nav:first-child{width:100%}
+ .night #photo .shots nav:first-child button{padding-inline:2px;flex:1;letter-spacing:0}
+ .night #photo .shots nav:first-child button:first-child{flex:1.34}
+}
