@@ -289,3 +289,46 @@ dialog::backdrop{background:#02091296}
 }
 @media (max-width:535px) and (orientation:landscape){#home .best{display:none}}
 @media (max-width:339px){#demo-camera{display:none}#demo-section{font-size:11px;letter-spacing:0}}
+
+/* Session selection */
+#discipline{display:inline-flex;align-items:stretch;background:#060d16ca;padding:3px;gap:3px;border-radius:7px;border:1px solid #ffffff35;box-shadow:0 4px 16px #0002;margin-bottom:clamp(5px,1vh,13px)}
+#discipline button{min-height:clamp(36px,5vh,52px);border:0;border-radius:4px;background:transparent;color:#e2e6ed;font-size:clamp(13px,1.18vw,19px);font-weight:800;gap:.55em;letter-spacing:.04em;padding-inline:1.21em;position:relative}
+#discipline button[aria-pressed=true]{color:#121820;background:#f5f8fd;box-shadow:0 2px 4px #0003}
+#discipline button[aria-pressed=true] svg{color:#df1a24}
+#discipline svg{width:1.32em;height:1.32em;stroke-width:2}
+#discipline small{font-size:.82em;border-radius:3px;background:#ffffff29;padding:.12em .38em;font-weight:800}
+#discipline [aria-pressed=true] small{background:#20293915}
+@media(hover:hover){#discipline button[aria-pressed=false]:hover{background:#ffffff21;color:white}}
+.lap-label{font:700 .9em Barlow,sans-serif;letter-spacing:.14em;padding-left:.94em;border-left:1px solid #ffffff60}
+#position{letter-spacing:.015em;gap:.26em}
+#position b{font-size:1.48em;line-height:1}
+#position span{color:#ffedec;font-size:.9em}
+#hud.racing #split{font-size:clamp(12px,1.13vw,16px);font-weight:700;color:#fff;letter-spacing:.04em}
+.proximity{position:absolute;top:49%;width:clamp(13px,1.7vw,25px);height:clamp(27px,3.6vw,50px);background:var(--rival);clip-path:polygon(100% 0,100% 29%,54% 50%,100% 71%,100% 100%,0 50%);pointer-events:none}
+#nearLeft{left:var(--edge)}
+#nearRight{right:var(--edge);transform:scaleX(-1)}
+#panel.race-result #desc div{font:700 17px Barlow,sans-serif;padding:7px 10px;gap:12px}
+#panel.race-result #desc span{display:flex;align-items:center;gap:9px;letter-spacing:.08em}
+#panel.race-result #desc span i{height:14px;width:5px;transform:skew(-12deg);background:var(--rival)}
+#panel.race-result #desc .self{background:#ec242e;color:white;border-color:transparent;border-radius:2px}
+#panel.race-result #desc em{font:700 12px Arial,sans-serif;opacity:.8}
+#panel.race-result #desc .self i{background:white}
+#panel.race-result .other button{width:100%}
+@media (orientation:portrait){
+ #discipline{display:flex;width:min(100%,390px);margin-bottom:1.15vh}
+ #discipline button{flex:1 0 auto;padding:0 .5em;min-height:40px;gap:.43em;font-size:clamp(12px,3.36vw,15px)}
+}
+@media (orientation:landscape) and (max-height:510px){
+ #discipline button{min-height:33px;font-size:13px}
+ #discipline{margin-bottom:2px}
+ #panel.race-result{padding:12px 18px}
+ #panel.race-result #desc div{font-size:14px;padding:3px 7px}
+ #panel.race-result #desc b{font-size:15px}
+ #panel.race-result #desc{margin:4px 0 9px}
+ #panel.race-result h2{margin:3px 0;font-size:27px}
+ #panel.race-result .other button{margin:4px 0 0;min-height:34px}
+}
+@media (orientation:landscape) and (max-height:355px){
+ #discipline button{padding:0 .85em;min-height:30px;font-size:12px}
+ #discipline{padding:2px}
+}

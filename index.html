@@ -9,7 +9,7 @@
 <title>APEX / SUZUKA</title>
 <link rel="preload" href="exo.ttf" as="font" crossorigin>
 <link rel="preload" href="barlow.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=8.2">
+<link rel="stylesheet" href="style.css?v=9.0">
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -33,15 +33,18 @@
 <button id="help" aria-label="操作ガイド"><svg><use href="#controller"/></svg><span>操作ガイド</span></button></nav>
 </header>
 <article>
-<div class="label"><i></i>TIME ATTACK<span>01 LAP</span></div>
+<div id="discipline" role="group" aria-label="走行モード">
+<button id="chooseTime" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 2h5M12 2v3m6.2 2.8 2-2M12 13l3-3"/><circle cx="12" cy="13.5" r="8.4"/></svg>タイムアタック</button>
+<button id="chooseRace" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V3h16v12H4"/><path fill="currentColor" stroke="none" d="M4 3h4v4H4zm8 0h4v4h-4zM8 7h4v4H8zm8 0h4v4h-4zM4 11h4v4H4zm8 0h4v4h-4z"/></svg>レース <small>6台</small></button>
+</div>
 <h1>SUZUKA</h1>
-<div class="circuit"><span class="flag"></span>鈴鹿サーキット<span>JAPAN</span></div>
+<div class="circuit"><span class="flag"></span>鈴鹿サーキット<span>JAPAN</span><b class="lap-label">01 LAP</b></div>
 <div class="course"><canvas id="outline" width="320" height="144"></canvas><span>5.807<small>KM</small></span><span>18<small>TURNS</small></span>
 <a id="relief" href="elevation/?v=8" aria-label="各コーナーの高低差と勾配を見る"><b id="rise"></b><small>高低差 ↗</small></a></div>
 </article>
 <footer>
 <button class="primary" id="start" disabled><span id="start-text">読み込み中</span><svg><use href="#arrow"/></svg></button>
-<div class="best"><svg><use href="#trophy"/></svg><div><small>PERSONAL BEST</small><div id="record">–:––.–––</div></div></div>
+<div class="best"><svg><use href="#trophy"/></svg><div><small id="best-label">PERSONAL BEST</small><div id="record">–:––.–––</div></div></div>
 <button id="demo" hidden aria-label="デモ走行を一時停止">
 <span><small>DEMO <b id="demo-camera"></b></small><span id="demo-section"></span></span>
 <svg aria-hidden="true"><use href="#pause-icon"/></svg>
@@ -50,7 +53,7 @@
 </main>
 <section id="hud" hidden>
 <div class="timing">
-<div class="time-row"><strong id="lap">LAP <b>01</b></strong><span id="timer">0:00.000</span></div>
+<div class="time-row"><strong id="lap">LAP <b>01</b></strong><strong id="position" hidden><b id="place">6</b><span>/ 6</span></strong><span id="timer">0:00.000</span></div>
 <span id="split"></span>
 </div>
 <canvas id="map" width="480" height="215"></canvas>
@@ -58,6 +61,7 @@
 <nav><button id="view" aria-label="視点を切り替える"><svg><use href="#camera"/></svg><span id="mode">追走</span></button><button id="pause" aria-label="一時停止"><svg><use href="#pause-icon"/></svg></button></nav>
 <div id="grid" hidden><div></div></div><div id="notice"></div>
 <button id="recover" hidden>コース復帰 <small>+2秒</small></button>
+<div id="nearLeft" class="proximity" hidden aria-label="左に車両"></div><div id="nearRight" class="proximity" hidden aria-label="右に車両"></div>
 <div id="controls">
  <div id="steering" tabindex="0" role="slider" aria-label="左右にスライドして操舵" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
   <svg class="turn-left"><use href="#chevron"/></svg>
@@ -90,5 +94,5 @@ function failed(){if(document.querySelector('#start').disabled) document.querySe
 window.addEventListener('unhandledrejection',failed)
 window.addEventListener('error',failed)
 </script>
-<script type="module" src="app.js?v=8.2"></script>
+<script type="module" src="app.js?v=9.0"></script>
 </body></html>
