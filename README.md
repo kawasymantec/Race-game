@@ -1,12 +1,28 @@
-# APEX / SUZUKA
+# APEX / SUZUKA + TOKYO C1
 
-[ゲームを開く](https://kawasymantec.github.io/Race-game/)　｜　[コースの高低差と勾配](https://kawasymantec.github.io/Race-game/elevation/)
+[鈴鹿を走る](https://kawasymantec.github.io/Race-game/)　｜　[鈴鹿の高低差と勾配](https://kawasymantec.github.io/Race-game/elevation/)
 
-鈴鹿サーキットを舞台にした非公式のレースゲームです。全長 5.807 km、18 コーナーのコースを走れます。WebGL 2 対応のブラウザで、横画面でのプレイをおすすめします。
+昼の鈴鹿サーキットと夜の首都高を舞台にした非公式のレースゲームです。WebGL 2 対応のブラウザで、横画面でのプレイをおすすめします。
 
-タイトル画面では、コース沿いの43か所のカメラが第2コーナーから始まるデモ走行を映します。右下のカメラ表示で一時停止できます。
+## [TOKYO C1 を走る](https://kawasymantec.github.io/Race-game/?course=c1)
 
-## V8エンジンの音
+タイトル画面上部の「首都高 C1」と「鈴鹿」でコースを切り替えます。どちらもタイムアタックと自車を含む6台のレースに対応し、ベストタイムと最高順位はコースごとに保存します。
+
+首都高 C1 は夜の都心環状線外回りです。浜崎橋から芝公園、霞が関、竹橋、江戸橋、銀座を経て1周します。タイトルのデモでは149か所の定点カメラが切り替わります。走行できるのは外回り本線のみです。分岐14か所と合流10か所には接続道路を描き、他路線や出口には進入できないようポールや矢印を置いています。
+
+車はR34型スカイライン GT-Rの外観を参考にしたオリジナルの青いクーペです。2.6 L 直列6気筒ターボ、後輪駆動、6速 AT / MT の設定で、エンジン音は合成しています。走行中に一時停止して「フォトモード」を開くと、「テール」と「ホイール」で接写できます。ドラッグで角度を、＋ / − で画角を調整し、「写真を保存」で操作表示なしのPNGを保存できます。
+
+C1の外回り本線はOpenStreetMapの線形から約13,814 mを算出し、ゲーム内では13.8 kmに整えました。地図から得たトンネル11区間と沿道の建物1,529棟の輪郭を使用し、高さか階数が分かる502棟以外の高さは推定しています。勾配、道幅、案内標識、分岐の形、建物の外観や遠景はゲーム用の近似です。工事や規制などの現況を反映していません。
+
+地図データは [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) の提供です。加工した [本線・トンネル](c1-route.json) と [建物の輪郭](c1-blocks.json) は [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) で配布します。
+
+[江戸橋・箱崎JCTの案内](https://www.shutoko.jp/driving/route/jct/edobashi-hakozaki/) · [日本橋区間の整備計画](https://www.shutoko.jp/ss/nihonbashi-tikaka/overview/) · [都心環状線の写真](https://commons.wikimedia.org/wiki/Category:Route_C1_(Shuto_Expressway))
+
+## SUZUKA
+
+鈴鹿は全長 5.807 km、18 コーナーです。タイトル画面では、コース沿いの43か所のカメラが第2コーナーから始まるデモ走行を映します。右下のカメラ表示で一時停止できます。
+
+### 鈴鹿のV8エンジンの音
 
 2009〜2010年のF1マシン3台の実車録音を使っています。右上のスピーカーをオンにして走行を始めると、スタート前でも GAS でエンジンを吹かせます。レースでは相手の車が横を通るときの音の方向や高さも変わります。
 

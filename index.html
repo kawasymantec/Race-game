@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0a0b10">
 <link rel="icon" href="data:,">
-<link rel="preload" href="sky.hdr" as="fetch" crossorigin>
+
 <title>APEX / SUZUKA</title>
 <link rel="preload" href="exo.ttf" as="font" crossorigin>
 <link rel="preload" href="barlow.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=9.0">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -28,6 +28,7 @@
 <main id="home">
 <header>
 <div class="brand"><svg viewBox="0 0 46 24"><path d="M0 23 20 1h13l7 22H28l-2-7h-8l5-5h2l-1-4-14 16Z"/></svg>APEX<small>RACING</small></div>
+<a id="switch" href="?course=c1" aria-label="コース変更　首都高 C1 夜"><svg viewBox="0 0 24 24"><path d="M20.9 14.5A9.2 9.2 0 019.6 3.1 9.2 9.2 0 1020.9 14.5Z"/></svg><span>首都高 C1</span><svg><use href="#arrow"/></svg></a>
 <nav><button id="sound" aria-label="音声" aria-pressed="true"><svg><use href="#speaker"/></svg></button>
 <button id="transmission">変速<span id="gearbox">AT</span></button>
 <button id="help" aria-label="操作ガイド"><svg><use href="#controller"/></svg><span>操作ガイド</span></button></nav>
@@ -90,9 +91,25 @@
 </section>
 <dialog id="panel"><div class="label"><i></i><span id="sub"></span></div><h2 id="title"></h2><div id="desc"></div><button class="primary" id="resume"><span id="action"></span><svg><use href="#arrow"/></svg></button><div class="pause-actions"><button id="openPhoto" hidden><svg><use href="#camera"/></svg>フォトモード</button><button id="recoverPause" hidden>コース復帰　+2秒</button></div><div class="other"><button id="retry">リスタート</button><button id="quit">タイトルへ</button></div></dialog>
 <script>
+if(new URLSearchParams(location.search).get('course')==='c1'){
+ document.body.classList.add('night')
+ document.title='APEX / TOKYO C1'
+ const link=document.querySelector('#switch')
+ link.href='?course=suzuka'
+ link.setAttribute('aria-label','コース変更　鈴鹿 昼')
+ link.querySelector('span').textContent='鈴鹿'
+ link.querySelector('svg').innerHTML='<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1m0-14-1 1M6 18l-1 1"/>'
+ document.querySelector('h1').innerHTML='TOKYO <em>C1</em>'
+ document.querySelector('.circuit').innerHTML='<span class="flag"></span>首都高 都心環状線<b class="lap-label">外回り</b>'
+ document.querySelector('.course').innerHTML='<canvas id="outline" width="320" height="144"></canvas><span>13.8<small>KM</small></span><span>NIGHT<small>01 LAP</small></span><span>2.6 L<small>I6 TURBO</small></span>'
+ const credit=document.createElement('a')
+ credit.id='osm';credit.href='https://www.openstreetmap.org/copyright';credit.target='_blank';credit.rel='noopener'
+ credit.textContent='© OpenStreetMap contributors'
+ document.querySelector('#home').append(credit)
+}
 function failed(){if(document.querySelector('#start').disabled) document.querySelector('#start-text').textContent='読み込めませんでした。再読み込みしてください'}
 window.addEventListener('unhandledrejection',failed)
 window.addEventListener('error',failed)
 </script>
-<script type="module" src="app.js?v=9.2"></script>
+<script type="module" src="app.js?v=10"></script>
 </body></html>

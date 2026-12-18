@@ -332,3 +332,32 @@ dialog::backdrop{background:#02091296}
  #discipline button{padding:0 .85em;min-height:30px;font-size:12px}
  #discipline{padding:2px}
 }
+
+/* Course switch stays accessible while loading the 3-D scene. */
+#switch{display:flex;align-items:center;gap:8px;margin-left:clamp(12px,2vw,32px);margin-right:auto;padding:0 14px;min-height:42px;color:white;text-decoration:none;font-size:clamp(13px,1.1vw,17px);border-radius:7px;border:1px solid #bad7ff70;background:#0e192ade;white-space:nowrap}
+#switch svg{width:17px;height:17px;color:#abdaff}
+#switch svg:last-child{width:13px;color:#fff}
+#switch:hover,#switch:focus-visible{background:#24374e;border-color:white}
+.night #switch svg:first-child{color:#ffcc71}
+.night h1{font-size:min(8.8vw,17vh);white-space:nowrap}
+.night h1 em{color:#ff3938}
+.night #outline{width:clamp(105px,12vw,170px);margin-inline:clamp(-40px,-2.83vw,-25px)}
+.night #map{margin-left:-4vw}
+#osm{position:absolute;bottom:max(1.4vh,env(safe-area-inset-bottom));right:var(--right);color:#c5cbd7;font:11px Arial,sans-serif;text-shadow:0 1px 3px black;text-decoration:none}
+@media (max-width:800px){.brand small{display:none}#switch{gap:4px;font-size:12px;padding-inline:9px}}
+@media (orientation:portrait){.night h1{font-size:min(18vw,9vh)}#osm{font-size:10px;bottom:max(1vh,calc(env(safe-area-inset-bottom) - 14px))}.night .course{gap:3vw}.night .course span+span{padding-left:3vw}.night #map{margin-left:-7vw}}
+@media(max-width:470px){.brand{font-size:0}.brand svg{width:37px;height:24px}#switch{margin-left:8px}#switch svg:last-child{display:none}#transmission{font-size:0;gap:0}}
+@media(max-width:360px){#switch{margin-left:5px;padding-inline:5px}.night .course{font-size:17px}}
+@media(max-height:415px) and (orientation:landscape){#osm{font-size:9px;bottom:1vh}.night h1{font-size:min(9.8vw,15.6vh)}}
+
+/* Close-up controls share the photo header with Back and Save. */
+.photo-details{gap:6px}
+@media(max-width:545px){
+ #photo header .photo-details button{padding-inline:6px;letter-spacing:0}
+ #photo header{left:8px;right:8px}
+ #photo header button{padding-inline:6px;gap:3px}
+ #photo header .photo-details{gap:3px}
+}
+@media(max-width:355px){
+ #photo header #saveShot svg{display:none}
+}
