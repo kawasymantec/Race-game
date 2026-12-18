@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1017">
+<link rel="icon" href="data:,">
+<title>APEX / SUZUKA ｜ 鈴鹿サーキットの標高と勾配</title>
+<link rel="stylesheet" href="profile.css?v=8">
+</head>
+<body>
+<header><b><i>APEX</i>SUZUKA</b><a class="play" href="../?v=8">ゲームを開く　›</a></header>
+<main>
+<div class="top">
+ <div><h1>鈴鹿サーキットの高低差</h1><p>四輪フルコース　5.807 km　全18コーナー</p></div>
+ <strong id="total"></strong>
+</div>
+<section id="viewer" aria-label="路面の縦断図">
+ <figure>
+  <svg id="map" role="img" aria-label="コース上で選んだ位置">
+   <path id="track" stroke="#b1c4d3" stroke-width="23" fill="none"/>
+   <path id="arc" stroke="#ff534e" stroke-width="38" fill="none" stroke-linecap="round"/>
+   <circle r="36" id="point" fill="#fa322d" stroke="#fff" stroke-width="12"/>
+  </svg>
+  <div class="readings">
+   <div class="location"><b id="name"></b><a href="#turns" id="list">コーナー一覧 ↓</a></div>
+   <div class="metrics">
+    <div>スタートから<output id="distance"></output></div>
+    <div>推定標高<output id="height"></output></div>
+    <div>縦断勾配<output id="slope"></output></div>
+   </div>
+   <div id="summary"></div>
+  </div>
+ </figure>
+ <div id="plot">
+  <svg id="graph" aria-hidden="true"></svg>
+  <button class="pass" id="lower" aria-label="立体交差の下段を表示"></button>
+  <button class="pass" id="upper" aria-label="立体交差の上段を表示"></button>
+  <input aria-label="スタートからの距離（メートル）" type="range" min="0" step="1" id="position">
+ </div>
+ <nav aria-label="注目地点"></nav>
+ <div class="legend"><span>グラフをなぞって地点を選択</span><span><i class="pos"></i>上り<i class="neg"></i>下り</span></div>
+</section>
+<section id="turns">
+ <div class="title"><h2>コーナー別の標高と勾配</h2><a href="corners.csv?v=8" download>CSV ↓</a></div>
+ <p>行を選ぶと、その区間で最も勾配が急な地点を表示します。表の標高差は「出口 − 入口」、グラフ上の区間内の高低差は「最高 − 最低」です。</p>
+ <table>
+  <thead><tr><th>区間</th><th>標高（m）<span>入口 → 出口</span></th><th>標高差</th><th>平均勾配</th><th>最急勾配</th></tr></thead>
+  <tbody id="corners"></tbody>
+ </table>
+ <div class="exports"><a href="profile.csv?v=8" download>全周の標高・勾配データ（1 m 間隔） CSV ↓</a></div>
+</section>
+</main>
+<footer>
+ <h2>データの読み方</h2>
+ <p><a href="https://www.suzukacircuit.jp/course_s/pdf/suzuka_courseguide.pdf#page=1">鈴鹿サーキット公式コースガイド</a>の縦断図を読み取り、<a href="https://maps.gsi.go.jp/development/ichiran.html#dem">国土地理院「標高タイル（基盤地図情報 数値標高モデル DEM5A）」</a>を加工して位置と標高を合わせました。立体交差では公式図の上下の路面を別々に扱っています。</p>
+ <p>数値はゲーム用の推定値です。1 m 間隔は補間後の間隔です。区間の境界は図の曲線半径の表示から概算し、連続する複数の円弧をまとめた箇所もあります。勾配は進行方向の水平距離に対する高さの変化率で、コーナーの左右の傾きは含みません。差と平均は丸める前の値から計算しています。</p>
+</footer>
+<script src="data.js?v=8"></script>
+<script src="profile.js?v=8"></script>
+</body>
+</html>

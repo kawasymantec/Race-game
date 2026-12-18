@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0b10">
+<link rel="icon" href="data:,">
+<link rel="preload" href="sky.hdr" as="fetch" crossorigin>
+<title>APEX / SUZUKA</title>
+<link rel="preload" href="exo.ttf" as="font" crossorigin>
+<link rel="preload" href="barlow.ttf" as="font" crossorigin>
+<link rel="stylesheet" href="style.css?v=8.2">
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 4l7 8-7 8m10-16 7 8-7 8" stroke-width="3.5"/></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path d="M15.5 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path d="M16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="controller" viewBox="0 0 24 24"><path d="M8 16l-3 3q-4 2-3.5-3l1.7-8q.5-3 4-3h9.6q3.5 0 4 3l1.7 8q.5 5-3.5 3l-3-3Z"/><path d="M6 10h4M8 8v4m8-1h.1m1.8-2.3h.1" stroke-width="2.2"/></symbol>
+<symbol id="trophy" viewBox="0 0 24 24"><path d="M6 3h12c0 7-2.2 12-6 12S6 10 6 3ZM6 5H2q0 6 6 6m10-6h4q0 6-6 6M12 15v5m-5 1h10"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M4 6h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="pause-icon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4" stroke-linecap="butt"/></symbol>
+<symbol id="play-icon" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="M15.5 4 8 12l7.5 8" stroke-width="3.6" stroke-linejoin="miter"/></symbol>
+<symbol id="wheel" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" stroke-width="3"/><path d="M4 14l10 2h8l10-2M6 20l8 2 2 10m14-12-8 2-2 10" stroke-width="2.2"/><circle cx="18" cy="19" r="3" stroke="none" fill="currentColor"/><path d="M15 3.3h6" stroke="#ff3a37" stroke-width="4"/></symbol>
+<symbol id="brakes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.1"/><path d="M4 5a11 11 0 0 0 0 14M20 5a11 11 0 0 1 0 14M12 8.5v4m0 3h.01" stroke-width="2"/></symbol>
+</svg>
+<main id="home">
+<header>
+<div class="brand"><svg viewBox="0 0 46 24"><path d="M0 23 20 1h13l7 22H28l-2-7h-8l5-5h2l-1-4-14 16Z"/></svg>APEX<small>RACING</small></div>
+<nav><button id="sound" aria-label="音声" aria-pressed="true"><svg><use href="#speaker"/></svg></button>
+<button id="transmission">変速<span id="gearbox">AT</span></button>
+<button id="help" aria-label="操作ガイド"><svg><use href="#controller"/></svg><span>操作ガイド</span></button></nav>
+</header>
+<article>
+<div class="label"><i></i>TIME ATTACK<span>01 LAP</span></div>
+<h1>SUZUKA</h1>
+<div class="circuit"><span class="flag"></span>鈴鹿サーキット<span>JAPAN</span></div>
+<div class="course"><canvas id="outline" width="320" height="144"></canvas><span>5.807<small>KM</small></span><span>18<small>TURNS</small></span>
+<a id="relief" href="elevation/?v=8" aria-label="各コーナーの高低差と勾配を見る"><b id="rise"></b><small>高低差 ↗</small></a></div>
+</article>
+<footer>
+<button class="primary" id="start" disabled><span id="start-text">読み込み中</span><svg><use href="#arrow"/></svg></button>
+<div class="best"><svg><use href="#trophy"/></svg><div><small>PERSONAL BEST</small><div id="record">–:––.–––</div></div></div>
+<button id="demo" hidden aria-label="デモ走行を一時停止">
+<span><small>DEMO <b id="demo-camera"></b></small><span id="demo-section"></span></span>
+<svg aria-hidden="true"><use href="#pause-icon"/></svg>
+</button>
+</footer>
+</main>
+<section id="hud" hidden>
+<div class="timing">
+<div class="time-row"><strong id="lap">LAP <b>01</b></strong><span id="timer">0:00.000</span></div>
+<span id="split"></span>
+</div>
+<canvas id="map" width="480" height="215"></canvas>
+<div class="progress"><div><span id="sector">ホームストレート</span><span id="slopeHUD"></span></div><div class="line"><div id="track-progress"></div></div></div>
+<nav><button id="view" aria-label="視点を切り替える"><svg><use href="#camera"/></svg><span id="mode">追走</span></button><button id="pause" aria-label="一時停止"><svg><use href="#pause-icon"/></svg></button></nav>
+<div id="grid" hidden><div></div></div><div id="notice"></div>
+<button id="recover" hidden>コース復帰 <small>+2秒</small></button>
+<div id="controls">
+ <div id="steering" tabindex="0" role="slider" aria-label="左右にスライドして操舵" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
+  <svg class="turn-left"><use href="#chevron"/></svg>
+  <div id="rail"><i></i><div id="lever"><svg><use href="#wheel"/></svg></div></div>
+  <svg class="turn-right"><use href="#chevron"/></svg>
+ </div>
+ <div id="drivetrain">
+  <button id="reverse" hidden aria-label="押している間、後退" aria-keyshortcuts="B"><svg><use href="#arrow"/></svg>後退 <small>HOLD</small></button>
+  <div id="shifts" hidden><button id="downshift" aria-label="シフトダウン">−</button><span>MT</span><button id="upshift" aria-label="シフトアップ">＋</button></div>
+  <div id="pedals"><button id="brake" aria-label="ブレーキ"><svg><use href="#brakes"/></svg><output>BRAKE</output></button><button id="gas" aria-label="アクセル"><svg><use href="#arrow"/></svg><output>GAS</output></button></div>
+ </div>
+</div>
+<div id="dash"><div id="revs"></div><div class="readings"><div id="gear">1</div><b id="speed">0</b><div class="units">KM/H<small id="hint">READY</small></div></div></div>
+</section>
+<section id="photo" hidden aria-label="フォトモード">
+ <div id="orbit" aria-label="ドラッグで視点変更、タップで表示切替"></div>
+ <header>
+  <button id="leavePhoto"><svg><use href="#chevron"/></svg>戻る</button>
+  <span>ドラッグで視点変更　／　タップで表示切替</span>
+  <button id="saveShot"><svg><use href="#camera"/></svg>写真を保存</button>
+ </header>
+ <div class="shots">
+  <nav><button data-preset>フロント</button><button data-preset>リア</button><button data-preset>俯瞰</button><button data-preset>望遠</button><button data-preset>観戦</button></nav>
+  <nav><button id="wider" aria-label="ズームアウト">−</button><button id="closer" aria-label="ズームイン">＋</button></nav>
+ </div>
+</section>
+<dialog id="panel"><div class="label"><i></i><span id="sub"></span></div><h2 id="title"></h2><div id="desc"></div><button class="primary" id="resume"><span id="action"></span><svg><use href="#arrow"/></svg></button><div class="pause-actions"><button id="openPhoto" hidden><svg><use href="#camera"/></svg>フォトモード</button><button id="recoverPause" hidden>コース復帰　+2秒</button></div><div class="other"><button id="retry">リスタート</button><button id="quit">タイトルへ</button></div></dialog>
+<script>
+function failed(){if(document.querySelector('#start').disabled) document.querySelector('#start-text').textContent='読み込めませんでした。再読み込みしてください'}
+window.addEventListener('unhandledrejection',failed)
+window.addEventListener('error',failed)
+</script>
+<script type="module" src="app.js?v=8.2"></script>
+</body></html>
