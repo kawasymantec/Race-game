@@ -351,9 +351,16 @@ dialog::backdrop{background:#02091296}
 @media(max-height:415px) and (orientation:landscape){#osm{font-size:9px;bottom:1vh}.night h1{font-size:min(9.8vw,15.6vh)}}
 
 /* Close-up controls share the photo header with Back and Save. */
-.photo-details{gap:6px}
+.photo-details{gap:6px;white-space:nowrap}
+@media(max-width:850px){
+ #photo header .photo-details button{padding-inline:9px;font-size:12px}
+}
+@media(max-width:620px){
+ .night #photo header{flex-wrap:wrap;row-gap:5px}
+ .photo-details{order:1;width:100%;justify-content:center}
+}
 @media(max-width:545px){
- #photo header .photo-details button{padding-inline:6px;letter-spacing:0}
+ #photo header .photo-details button{min-width:0;flex:auto;padding-inline:4px;letter-spacing:0}
  #photo header{left:8px;right:8px}
  #photo header button{padding-inline:6px;gap:3px}
  #photo header .photo-details{gap:3px}
