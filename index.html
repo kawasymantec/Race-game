@@ -9,7 +9,7 @@
 <title>APEX / SUZUKA</title>
 <link rel="preload" href="exo.ttf" as="font" crossorigin>
 <link rel="preload" href="barlow.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=10.11">
+<link rel="stylesheet" href="style.css?v=10.14">
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -29,6 +29,7 @@
 <header>
 <div class="brand"><svg viewBox="0 0 46 24"><path d="M0 23 20 1h13l7 22H28l-2-7h-8l5-5h2l-1-4-14 16Z"/></svg>APEX<small>RACING</small></div>
 <a id="switch" href="?course=c1" aria-label="コース変更　首都高 C1 夜"><svg viewBox="0 0 24 24"><path d="M20.9 14.5A9.2 9.2 0 019.6 3.1 9.2 9.2 0 1020.9 14.5Z"/></svg><span>首都高 C1</span><svg><use href="#arrow"/></svg></a>
+<button id="changeCar" aria-haspopup="dialog" aria-controls="garage"><svg viewBox="0 0 24 24"><path d="M3 12l2-5q.4-1 2-1h10q1.6 0 2 1l2 5v6H3zM3 12h18M6 15h2m8 0h2M5 18v2m14-2v2"/></svg><span>車種選択</span><b id="currentCar"></b><svg><use href="#arrow"/></svg></button>
 <nav><button id="sound" aria-label="音声" aria-pressed="true"><svg><use href="#speaker"/></svg></button>
 <button id="transmission">変速<span id="gearbox">AT</span></button>
 <button id="help" aria-label="操作ガイド"><svg><use href="#controller"/></svg><span>操作ガイド</span></button></nav>
@@ -52,6 +53,11 @@
 </button>
 </footer>
 </main>
+<dialog id="garage" aria-labelledby="garageTitle">
+<div class="garageHeading"><div><div class="label"><i></i>APEX GARAGE</div><h2 id="garageTitle">車種選択</h2></div>
+<button id="closeGarage" aria-label="閉じる"><svg><path d="M5 5l13 13M18 5L5 18"/></svg></button></div>
+<div id="carList"></div><p>車種ごとにベストタイムとレース順位を記録します。</p>
+</dialog>
 <section id="hud" hidden>
 <div class="timing">
 <div class="time-row"><strong id="lap">LAP <b>01</b></strong><strong id="position" hidden><b id="place">6</b><span>/ 6</span></strong><span id="timer">0:00.000</span></div>
@@ -101,7 +107,7 @@ if(new URLSearchParams(location.search).get('course')==='c1'){
  link.querySelector('svg').innerHTML='<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1m0-14-1 1M6 18l-1 1"/>'
  document.querySelector('h1').innerHTML='TOKYO <em>C1</em>'
  document.querySelector('.circuit').innerHTML='<span class="flag"></span>首都高 都心環状線<b class="lap-label">外回り</b>'
- document.querySelector('.course').innerHTML='<canvas id="outline" width="320" height="144"></canvas><span>13.8<small>KM</small></span><span>NIGHT<small>01 LAP</small></span><span>2.6 L<small>I6 TURBO</small></span>'
+ document.querySelector('.course').innerHTML='<canvas id="outline" width="320" height="144"></canvas><span>13.8<small>KM</small></span><span>NIGHT<small>01 LAP</small></span><span id="engineSpec">2.6 L<small>I6 TURBO</small></span>'
  const credit=document.createElement('a')
  credit.id='osm';credit.href='https://www.openstreetmap.org/copyright';credit.target='_blank';credit.rel='noopener'
  credit.textContent='© OpenStreetMap contributors'
@@ -111,5 +117,5 @@ function failed(){if(document.querySelector('#start').disabled) document.querySe
 window.addEventListener('unhandledrejection',failed)
 window.addEventListener('error',failed)
 </script>
-<script type="module" src="app.js?v=10.11"></script>
+<script type="module" src="app.js?v=10.14"></script>
 </body></html>
