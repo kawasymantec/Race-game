@@ -44,7 +44,6 @@ footer{gap:clamp(22px,3.3vw,62px)}
 .timing{left:var(--edge);font-family:Barlow,sans-serif}
 .time-row{background:#0a1016dc;border-radius:5px;overflow:hidden;box-shadow:0 2px 7px #0002;height:clamp(34px,5.4vh,48px)}
 .time-row strong{background:#eb292b;display:grid;place-items:center;font:700 clamp(14px,1.8vw,21px) Barlow,sans-serif;letter-spacing:.03em;height:100%;padding:0 .68em}
-#timer{font-size:clamp(22px,2.6vw,33px);min-width:4.75em;text-align:center;letter-spacing:.02em}
 #split{display:inline-block;letter-spacing:.045em;font-size:clamp(13px,1.45vw,18px);padding:3px 11px 4px;background:#0b121bdc;border-radius:0 0 5px 5px}
 #map{width:clamp(123px,min(20vw,37vh),221px);height:auto;top:calc(max(3.8vh,env(safe-area-inset-top)) + clamp(34px,5.4vh,48px) + 28px);left:var(--edge);filter:drop-shadow(0px 2px 3px #0008)}
 .progress{width:min(22vw,265px);left:50%;transform:translateX(-50%);top:max(4vh,env(safe-area-inset-top));font:700 clamp(12px,1.4vw,16px)/1 Barlow;letter-spacing:.1em}
@@ -188,7 +187,15 @@ button.primary{background:linear-gradient(105deg,#ff4135,#ed141b 90%);clip-path:
 .time-row{height:clamp(32px,5.5vh,46px);background:linear-gradient(105deg,#0c111ae8,#080d15bb);border-radius:4px;box-shadow:none}
 .time-row strong{font-size:clamp(14px,1.4vw,21px);display:flex;gap:.27em;align-items:center;background:#f4262c;letter-spacing:.065em;padding-inline:.7em;clip-path:polygon(0 0,100% 0,91% 100%,0 100%)}
 .time-row strong b{font-size:1.07em}
-#timer{letter-spacing:.035em;font-size:clamp(22px,2.25vw,34px);min-width:4.5em}
+/* Reserve two digits for minutes so the seconds stay put past 9:59.999.
+   The adjacent race position must also keep a constant width. */
+#timer,#place,#split,#record,#finishTime,#desc b,#panel.results:not(.race-result) #title{
+ font-variant-numeric:tabular-nums;font-kerning:none
+}
+#timer{
+ font-size:clamp(22px,2.25vw,34px);letter-spacing:.025em;white-space:nowrap;
+ min-width:4.7em;padding-right:.3em;text-align:right
+}
 #split{font-size:clamp(12px,1.2vw,17px);letter-spacing:.09em;background:linear-gradient(100deg,#0c1420c9,#0c14207d);border-radius:0 0 4px 4px;padding:4px 9px}
 #map{width:clamp(120px,min(17vw,34vh),190px);top:calc(max(3.8vh,env(safe-area-inset-top)) + clamp(32px,5.5vh,46px) + 26px)}
 .progress{width:clamp(192px,22.5vw,315px);top:max(4vh,env(safe-area-inset-top));padding:8px 13px 9px;background:linear-gradient(90deg,transparent,#08121d73 12%,#08121d73 88%,transparent);font:700 clamp(12px,1.2vw,17px)/1.2 Arial,sans-serif;letter-spacing:.06em;text-shadow:0 2px 3px #000b}
