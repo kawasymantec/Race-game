@@ -9,7 +9,7 @@
 <title>APEX / SUZUKA</title>
 <link rel="preload" href="exo.ttf" as="font" crossorigin>
 <link rel="preload" href="barlow.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=10.31">
+<link rel="stylesheet" href="style.css?v=10.32">
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -18,6 +18,7 @@
 <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path d="M16 9l6 6m0-6-6 6"/></symbol>
 <symbol id="controller" viewBox="0 0 24 24"><path d="M8 16l-3 3q-4 2-3.5-3l1.7-8q.5-3 4-3h9.6q3.5 0 4 3l1.7 8q.5 5-3.5 3l-3-3Z"/><path d="M6 10h4M8 8v4m8-1h.1m1.8-2.3h.1" stroke-width="2.2"/></symbol>
 <symbol id="trophy" viewBox="0 0 24 24"><path d="M6 3h12c0 7-2.2 12-6 12S6 10 6 3ZM6 5H2q0 6 6 6m10-6h4q0 6-6 6M12 15v5m-5 1h10"/></symbol>
+<symbol id="raceFlag" viewBox="0 0 24 24"><path d="M4 22V3h16v12H4"/><path fill="currentColor" stroke="none" d="M4 3h4v4H4zm8 0h4v4h-4zM8 7h4v4H8zm8 0h4v4h-4zM4 11h4v4H4zm8 0h4v4h-4z"/></symbol>
 <symbol id="camera" viewBox="0 0 24 24"><path d="M4 6h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
 <symbol id="pause-icon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4" stroke-linecap="butt"/></symbol>
 <symbol id="play-icon" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8Z" fill="currentColor" stroke="none"/></symbol>
@@ -37,7 +38,7 @@
 <article>
 <div id="discipline" role="group" aria-label="走行モード">
 <button id="chooseTime" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 2h5M12 2v3m6.2 2.8 2-2M12 13l3-3"/><circle cx="12" cy="13.5" r="8.4"/></svg>タイムアタック</button>
-<button id="chooseRace" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V3h16v12H4"/><path fill="currentColor" stroke="none" d="M4 3h4v4H4zm8 0h4v4h-4zM8 7h4v4H8zm8 0h4v4h-4zM4 11h4v4H4zm8 0h4v4h-4z"/></svg>レース <small>6台</small></button>
+<button id="chooseRace" aria-pressed="false"><svg aria-hidden="true"><use href="#raceFlag"/></svg>レース <small>6台</small></button>
 </div>
 <h1>SUZUKA</h1>
 <div class="circuit"><span class="flag"></span>鈴鹿サーキット<span>JAPAN</span><b class="lap-label">01 LAP</b></div>
@@ -46,7 +47,10 @@
 </article>
 <footer>
 <button class="primary" id="start" disabled><span id="start-text">読み込み中</span><svg><use href="#arrow"/></svg></button>
-<div class="best"><svg><use href="#trophy"/></svg><div><small id="best-label">PERSONAL BEST</small><div id="record">–:––.–––</div></div></div>
+<div class="best">
+ <div id="bestMark"><svg aria-hidden="true"><use id="recordIcon" href="#trophy"/></svg></div>
+ <div><small id="best-label">PERSONAL BEST</small><div id="record">–:––.–––</div></div>
+</div>
 <button id="demo" hidden aria-label="デモ走行を一時停止">
 <span><small>DEMO <b id="demo-camera"></b></small><span id="demo-section"></span></span>
 <svg aria-hidden="true"><use href="#pause-icon"/></svg>
@@ -170,5 +174,5 @@ function failed(){if(document.querySelector('#start').disabled) document.querySe
 window.addEventListener('unhandledrejection',failed)
 window.addEventListener('error',failed)
 </script>
-<script type="module" src="app.js?v=10.31"></script>
+<script type="module" src="app.js?v=10.32"></script>
 </body></html>

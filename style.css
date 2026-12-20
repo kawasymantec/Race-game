@@ -176,7 +176,11 @@ button.primary{background:linear-gradient(105deg,#ff4135,#ed141b 90%);clip-path:
 #start{padding-inline:1.45em 1.1em;width:clamp(204px,22.9vw,348px);min-height:clamp(50px,8vh,73px)}
 .best small{letter-spacing:.21em;color:#d4dae0}
 .best svg{color:#eeca85}
-.best{gap:.7em}
+.best{gap:.48em;white-space:nowrap}
+#bestMark{display:grid;place-items:center;flex:none;width:1.96em;height:2.1em}
+#bestMark #podiumCup{width:100%;height:100%}
+#bestMark #podiumCup:not([hidden])+svg{display:none}
+#bestMark #recordIcon[href="#raceFlag"]{color:#d4dae0}
 #record{margin-top:3px}
 #hud{--edge:max(2.8vw,env(safe-area-inset-left));--end:max(2.8vw,env(safe-area-inset-right));--floor:max(4vh,env(safe-area-inset-bottom));background:linear-gradient(0deg,#03091373,transparent 22%,transparent 77%,#03091459)}
 #hud nav button{min-height:42px;background:#081019ad;border:1px solid #ffffff52}
@@ -287,7 +291,11 @@ dialog::backdrop{background:#02091296}
  #demo-section{letter-spacing:0}
  #home footer{gap:13px}
 }
-@media (max-width:535px) and (orientation:landscape){#home .best{display:none}}
+@media (max-width:555px) and (orientation:landscape){
+ #demo>span{display:none}
+ #start{width:39vw;padding-inline:.7em}
+ #home .best{font-size:19px}
+}
 @media (max-width:339px){#demo-camera{display:none}#demo-section{font-size:11px;letter-spacing:0}}
 
 /* Session selection */
@@ -515,7 +523,7 @@ dialog::backdrop{background:#02091296}
  @keyframes finish-in{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
 }
 
-/* One numbered cup moves from the finish banner to the classification. */
+/* Reuse one numbered cup across the title, finish banner and results. */
 #podiumCup{display:block;pointer-events:none;filter:drop-shadow(0 3px 3px #020916a8)}
 #podiumCup[data-place="1"]{--light:#fff199;--mid:#ffbd21;--dark:#975009}
 #podiumCup[data-place="2"]{--light:#f4faff;--mid:#bbd2e8;--dark:#5d708d}
