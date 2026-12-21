@@ -1,5 +1,6 @@
 const by=id=>document.getElementById(id)
 const {length:L,low,high,up,down,underpass,overpass,samples:P,corners}=course
+const monaco=!!course.monaco
 const slider=by('position'),map=by('map')
 const number=v=>v.toLocaleString('en-US')
 const height=i=>(P[i][0]/1000).toFixed(1)
@@ -50,6 +51,11 @@ by('list').onclick=event=>{
 }
 function segment(i){
  if(i===0||i===L)return 'スタート／フィニッシュ'
+ if(monaco){
+  if(i<corners[0].start||i>corners.at(-1).end)return 'ホームストレート'
+  if(i>1870&&i<1980)return 'トンネル出口'
+  return 'T'+corners.find(c=>c.start>i).n+' 進入'
+ }
  if(i<354||i>5457)return 'ホームストレート'
  if(i<488)return '第1・第2コーナー間'
  if(i>=underpass-21&&i<=underpass+21)return '立体交差・下段'
@@ -66,9 +72,10 @@ function draw(){
  if(!w||!h)return
  const floor=Math.round(h*.64),base=Math.round(h*.79),band=Math.round(h*.106)
  x=i=>round(42+i/L*(w-68))
- const elevationY=metres=>round(floor-(floor-28)*(metres-10)/50)
+ const datum=monaco?0:10,range=monaco?10:8
+ const elevationY=metres=>round(floor-(floor-28)*(metres-datum)/50)
  y=i=>elevationY(P[i][0]/1000)
- slopeY=i=>round(base-percent(i)*band/8)
+ slopeY=i=>round(base-percent(i)*band/range)
  const line=(a,b,c,d,stroke,dash='')=>'<path d="M'+a+' '+b+'L'+c+' '+d+'" stroke="'+stroke+'" stroke-dasharray="'+dash+'"/>'
  const label=(u,v,title,anchor='middle',cl='')=>'<text class="'+cl+'" x="'+u+'" y="'+v+'" text-anchor="'+anchor+'">'+title+'</text>'
  const area=(id,c1,c2)=>'<linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop stop-color="'+c1+'" stop-opacity=".46"/><stop offset="1" stop-color="'+c2+'" stop-opacity=".055"/></linearGradient>'
@@ -76,18 +83,18 @@ function draw(){
   '<clipPath id="ascent"><rect width="100%" height="'+base+'"/></clipPath>'+
   '<clipPath id="descent"><rect y="'+base+'" width="100%" height="'+(h-base)+'"/></clipPath></defs>'+
   '<rect id="band" y="14" height="'+(base+band-14)+'" fill="#a9cbff" opacity=".12"/>'
- for(let z=10;z<=60;z+=10){
+ for(let z=datum;z<=datum+50;z+=10){
   const v=elevationY(z)
   html+=line(42,v,w-26,v,'#2c3947')+label(32,v+4,z+' m','end')
  }
  for(const j of [1,0,-1]){
   const v=base-j*band
-  html+=line(42,v,w-26,v,j?'#273341':'#607181')+label(32,v+4,['−8%','0%','+8%'][j+1],'end')
+  html+=line(42,v,w-26,v,j?'#273341':'#607181')+label(32,v+4,(j<0?'−':j>0?'+':'')+Math.abs(j)*range+'%','end')
  }
- for(let i=0;i<=5;i+=w<560?2:1){
+ for(let i=0;i*1000<=L-500;i+=w<560&&!monaco?2:1){
   html+=line(x(i*1000),28,x(i*1000),base+band,'#43597266','2 4')+label(x(i*1000),h-5,i+' km')
  }
- html+=label(w-1,h-5,'5.807 km','end')
+ html+=label(w-1,h-5,(L/1000).toFixed(3)+' km','end')
  const path=(fn,start=0,end=L)=>{
   let d='M'+x(start)+' '+fn(start)
   for(let s=start+4;s<end;s+=4)d+='L'+x(s)+' '+fn(s)
@@ -98,7 +105,7 @@ function draw(){
  for(const [clip,tint] of [['ascent','#58e6b7'],['descent','#81beff']]){
   html+='<g clip-path="url(#'+clip+')"><path d="'+r+'V'+base+'H42Z" fill="'+tint+'" opacity=".24"/><path d="'+r+'" fill="none" stroke="'+tint+'" stroke-width="1.7"/></g>'
  }
- for(const [i,id,name] of [[underpass,'lower','下'],[overpass,'upper','上']]){
+ if(!monaco)for(const [i,id,name] of [[underpass,'lower','下'],[overpass,'upper','上']]){
   const X=x(i)
   html+=line(X,y(i)+4,X,floor-28,'#b3c1d1','3 4')
   const button=by(id)
@@ -120,7 +127,7 @@ function refresh(){
  const c=corners.find(c=>i>=c.start&&i<=c.end)
  const label=c?'T'+c.n+'　'+c.name:segment(i)
  by('name').textContent=label
- const bridge=Math.abs(i-underpass)<=21||Math.abs(i-overpass)<=21
+ const bridge=!monaco&&(Math.abs(i-underpass)<=21||Math.abs(i-overpass)<=21)
  const span=c?(c.top-c.bottom).toFixed(1):null
  by('summary').textContent=c
   ? '区間内の高低差 '+span+' m　勾配 '+value(c.min)+' ～ '+value(c.max)+'%'
@@ -152,6 +159,7 @@ slider.max=L
 const startAt=new URLSearchParams(location.search)
 slider.value=corners.find(c=>c.n===Number(startAt.get('turn')))?.peak??(Number(startAt.get('m'))||0)
 slider.oninput=refresh
-window.addEventListener('resize',draw)
+if(window.ResizeObserver)new ResizeObserver(draw).observe(by('plot'))
+else window.addEventListener('resize',draw)
 draw()
 

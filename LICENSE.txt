@@ -47,3 +47,17 @@ The derived route, tunnel intervals and building footprints are distributed
 under the Open Database License 1.0 (ODbL).
 https://opendatacommons.org/licenses/odbl/1-0/
 Both derived databases are included as c1-route.json and c1-blocks.json.
+
+Monaco course and waterfront
+© OpenStreetMap contributors
+https://www.openstreetmap.org/copyright
+https://www.openstreetmap.org/relation/148194
+https://download.geofabrik.de/europe/monaco.html
+The adapted route, building and coastline databases are distributed as
+monaco-route.json and monaco-city.json under the Open Database License 1.0.
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Background relief uses the SRTM tile N43E007 from Terrain Tiles.
+https://registry.opendata.aws/terrain-tiles/
+Road height estimates reference OpenF1, Monaco qualifying, session 9975.
+https://openf1.org/#location

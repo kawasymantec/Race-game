@@ -1,16 +1,24 @@
-# APEX / SUZUKA + TOKYO C1
+# APEX / SUZUKA + TOKYO C1 + MONACO
 
 [鈴鹿を走る](https://kawasymantec.github.io/Race-game/)　｜　[鈴鹿の高低差と勾配](https://kawasymantec.github.io/Race-game/elevation/)
 
-昼の鈴鹿サーキットと夜の首都高を舞台にした非公式のレースゲームです。WebGL 2 対応のブラウザで、横画面でのプレイをおすすめします。
+昼の鈴鹿サーキット、夜の首都高 C1、昼のモナコ市街地を走る非公式のレースゲームです。WebGL 2 対応のブラウザで、横画面でのプレイをおすすめします。
 
 [VOXY で鈴鹿を走る](https://kawasymantec.github.io/Race-game/?course=suzuka&car=voxy)　｜　[VOXY で首都高 C1 を走る](https://kawasymantec.github.io/Race-game/?course=c1&car=voxy)
 
 [80系 ZS 煌で鈴鹿を走る](https://kawasymantec.github.io/Race-game/?course=suzuka&car=voxy80)　｜　[80系 ZS 煌で首都高 C1 を走る](https://kawasymantec.github.io/Race-game/?course=c1&car=voxy80)
 
+## [モナコを走る](https://kawasymantec.github.io/Race-game/?course=monaco)　｜　[モナコの高低差と勾配](https://kawasymantec.github.io/Race-game/elevation/monaco.html)
+
+第10.48版でモナコ市街地コースを追加しました。1周3.337 km、全19コーナー、ゲーム内の高低差は約41.8 m です。ヘアピンを抜けてトンネルに入り、港沿いを走ってラスカスへ向かいます。高低差ページにはゲームで使用している推定値と、各コーナーの勾配を掲載しています。
+
+3コースとも「レース開始」を押すと名所を3か所映し、約7.8秒でスタート位置に戻ります。タップ、クリック、Enter、スペース、Esc でスキップできます。タイムアタックとリスタートではすぐにスタートシグナルが点灯します。
+
+地図 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)　[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)　[経路](monaco-route.json)　[街区と海岸線](monaco-city.json)
+
 ## [TOKYO C1 を走る](https://kawasymantec.github.io/Race-game/?course=c1)
 
-タイトル画面上部の「首都高 C1」と「鈴鹿」でコースを切り替えます。どちらもタイムアタックと自車を含む6台のレースに対応し、ベストタイムと最高順位は車種とコースの組み合わせごとに保存します。
+タイトル画面上部の「コース選択」でコースを切り替えます。3コースともタイムアタックと自車を含む6台のレースに対応し、ベストタイムと最高順位は車種とコースの組み合わせごとに保存します。
 
 首都高 C1 は夜の都心環状線外回りです。浜崎橋から芝公園、霞が関、竹橋、江戸橋、銀座を経て1周します。タイトルのデモでは149か所の定点カメラが切り替わります。走行できるのは外回り本線のみです。分岐14か所と合流10か所には接続道路を描き、他路線や出口には進入できないようポールや矢印を置いています。
 
@@ -80,7 +88,7 @@
 
 第10.13版では、VOXY の下段ヘッドライトに曲面の反射板、プロジェクターと透明カバーを組み込みました。横から見たカバーの幅を詰めて後端を立て、上段との間のボディ色の帯を調整しました。ドアミラーは上面から外側まで丸みを持たせ、ウインカーと鏡面、黒い台座を作り直しました。サイドの窓下からスライドドアのレールにかけての外板、走行特性、操作方法は前回と同じです。
 
-タイトルの「車種選択」で FORMULA V8、APEX GT、VOXY ZS（70系 前期型）、VOXY ZS 煌（80系 前期型）から1台を選べます。鈴鹿でも首都高 C1 でも4車種すべてを使えます。レースでは選んだ車種が6台並びます。前回の選択はコースごとに記憶します。以前の記録は鈴鹿の FORMULA V8 と首都高の APEX GT に引き継ぎます。
+タイトルの「車種選択」で FORMULA V8、APEX GT、VOXY ZS（70系 前期型）、VOXY ZS 煌（80系 前期型）から1台を選べます。全3コースで4車種すべてを使えます。レースでは選んだ車種が6台並びます。前回の選択はコースごとに記憶します。以前の記録は鈴鹿の FORMULA V8 と首都高の APEX GT に引き継ぎます。
 
 VOXY の2車種は70系前期の ZS（ZRR70W）と80系前期の ZS 煌（ZRR80W）がモデルです。どちらも前輪駆動で、標準は無段変速の CVT です。タイトル画面の「変速」で「7速」に切り替えると、− と ＋（キーボードでは Q と E）で変速できます。2.0 L 直列4気筒の音は合成音です。加速やカーブでの車体の傾きはゲーム用に推定した値です。
 

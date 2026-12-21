@@ -565,3 +565,55 @@ dialog::backdrop{background:#02091296}
   100%{opacity:1;transform:scale(1)}
  }
 }
+
+/* Circuit selection */
+.monaco .flag{background:linear-gradient(#e32039 50%,#fff 50%)}
+.monaco h1{font-size:min(12vw,19vh)}
+.monaco #rise{font:inherit}
+#tracks{padding:clamp(16px,3vw,32px);width:min(95vw,1110px);background:linear-gradient(155deg,#253449,#101823 54%,#090f18);max-height:94dvh;overflow:auto;overscroll-behavior:contain}
+#tracks::backdrop{background:#020711bd;backdrop-filter:blur(9px)}
+#tracks h2{font:800 clamp(18px,2vw,26px)/1.2 sans-serif;letter-spacing:.06em;margin:6px 0}
+#closeTracks{padding:0;border-radius:50%}
+#trackList{margin-top:clamp(12px,2vh,25px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.2vw,18px)}
+#trackList a{display:block;position:relative;isolation:isolate;text-decoration:none;color:white;overflow:hidden;border:1px solid #637289;border-radius:9px;min-height:min(48vh,295px);background:#122035}
+#trackList a[aria-current]{border-color:#ff424b;box-shadow:0 0 0 2px var(--red)}
+#trackList a:hover,#trackList a:focus-visible{outline:2px solid white}
+#trackList img,#trackList a:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+#trackList a:before{content:"";background:linear-gradient(transparent 23%,#04101cb8 68%,#07101efc);z-index:-1}
+#trackList div{position:absolute;bottom:0;left:0;padding:clamp(12px,1.7vw,24px);display:grid;gap:5px;font-size:clamp(12px,1.3vw,16px)}
+#trackList strong{font:italic 900 clamp(25px,3.05vw,46px)/1 Exo,sans-serif;letter-spacing:-.035em}
+#trackList small{letter-spacing:.09em;color:#c4d5e6;margin-top:.25em}
+#trackList svg,#trackList b{position:absolute;top:11px;right:11px;border-radius:4px;padding:6px;background:#071325c9;width:29px;height:29px}
+#trackList b{width:auto;background:var(--red);font-size:12px}
+@media(orientation:portrait){
+ .monaco h1{font-size:min(18.2vw,9.5vh)}
+ .monaco .course{gap:3vw}.monaco .course span+span{padding-left:3vw}
+ #trackList{grid-template-columns:1fr;gap:12px}#trackList a{min-height:clamp(114px,20dvh,225px)}
+ #trackList a:before{background:linear-gradient(75deg,#07101ef5,#07101e80 55%,transparent)}
+}
+@media(max-width:385px){#switch span{font-size:11px}#home #switch{padding-inline:6px;gap:3px}}
+
+/* Pre-race location captions. Keep a clear centre for the camera move. */
+#raceIntro{isolation:isolate;cursor:pointer;--shade:1}
+#raceIntro::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0207145c,transparent 25% 56%,#030912ba);opacity:var(--shade)}
+#introCaption{position:absolute;bottom:max(8vh,var(--bottom));left:var(--left);text-shadow:0 2px 12px #0009}
+.introLine{display:flex;gap:.7em;align-items:center;font:700 clamp(15px,2.7vh,26px)/1 Barlow,sans-serif;letter-spacing:.085em}
+.introLine i{height:.76em;width:1.55em;background:linear-gradient(90deg,var(--red) 58%,transparent 58% 70%,var(--red) 70%);transform:skew(-24deg)}
+.introLine b{font:italic 900 1em/1 Exo,sans-serif;letter-spacing:.025em}
+#introTag{font-size:.84em;border-left:1px solid #ffffff88;padding-left:.85em}
+#introName{display:block;font-size:clamp(23px,min(5vw,5.9vh),62px);line-height:1.25;letter-spacing:.04em;margin:.24em 0 .42em}
+#introBars{width:min(31vw,320px);display:flex;gap:5px}
+#introBars i{height:3px;flex:1;background:#ffffff59}
+#introBars i:before{content:"";display:block;height:100%;transform-origin:left;transform:scaleX(var(--progress,0));background:#ff322f}
+#skipIntro{position:absolute;top:var(--top);right:var(--right);background:#080f1f9c;padding:0 15px;gap:8px;min-height:44px;font-size:clamp(12px,1.4vw,18px)}
+#skipIntro svg{width:1.28em;height:1.28em}
+@media(orientation:portrait){
+ #introBars{width:58vw}
+ #introName{font-size:6.55vw}
+ #introCaption{bottom:max(10vh,var(--bottom))}
+}
+@media(orientation:landscape){
+ #raceIntro.gridView #introCaption{top:var(--top);bottom:auto}
+ #raceIntro.gridView::before{background:linear-gradient(155deg,#010916b0,transparent 48%)}
+ #raceIntro.gridView #introName{font-size:clamp(19px,min(3vw,4.8vh),53px)}
+}
