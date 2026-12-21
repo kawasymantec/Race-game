@@ -574,7 +574,7 @@ dialog::backdrop{background:#02091296}
 #tracks::backdrop{background:#020711bd;backdrop-filter:blur(9px)}
 #tracks h2{font:800 clamp(18px,2vw,26px)/1.2 sans-serif;letter-spacing:.06em;margin:6px 0}
 #closeTracks{padding:0;border-radius:50%}
-#trackList{margin-top:clamp(12px,2vh,25px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.2vw,18px)}
+#trackList{margin-top:clamp(12px,2vh,25px);display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.2vw,18px)}
 #trackList a{display:block;position:relative;isolation:isolate;text-decoration:none;color:white;overflow:hidden;border:1px solid #637289;border-radius:9px;min-height:min(48vh,295px);background:#122035}
 #trackList a[aria-current]{border-color:#ff424b;box-shadow:0 0 0 2px var(--red)}
 #trackList a:hover,#trackList a:focus-visible{outline:2px solid white}
@@ -588,7 +588,7 @@ dialog::backdrop{background:#02091296}
 @media(orientation:portrait){
  .monaco h1{font-size:min(18.2vw,9.5vh)}
  .monaco .course{gap:3vw}.monaco .course span+span{padding-left:3vw}
- #trackList{grid-template-columns:1fr;gap:12px}#trackList a{min-height:clamp(114px,20dvh,225px)}
+ #trackList{grid-template-columns:1fr;gap:12px}#trackList a{min-height:clamp(91px,16.4dvh,198px)}
  #trackList a:before{background:linear-gradient(75deg,#07101ef5,#07101e80 55%,transparent)}
 }
 @media(max-width:385px){#switch span{font-size:11px}#home #switch{padding-inline:6px;gap:3px}}
@@ -670,4 +670,15 @@ dialog::backdrop{background:#02091296}
  #lineDetail{gap:4px}
  #lineDetail span{gap:2px}
  .lineSwitch b{display:none}
+}
+
+.yokohama h1{font-size:min(8vw,15.6vh);letter-spacing:-.055em}
+.yokohama #map{margin-left:-2vw}
+@media(orientation:portrait){.yokohama h1{font-size:min(15vw,8vh)}}
+@media(orientation:landscape) and (max-width:850px){
+ #tracks{padding:12px 16px}
+ #trackList strong{font-size:clamp(15px,3.05vw,26px)}
+ #trackList div{font-size:clamp(10px,1.5vw,13px);padding:8px;gap:3px}
+ #trackList small{letter-spacing:0}
+ #trackList a{min-height:52dvh}
 }

@@ -61,3 +61,11 @@ Background relief uses the SRTM tile N43E007 from Terrain Tiles.
 https://registry.opendata.aws/terrain-tiles/
 Road height estimates reference OpenF1, Monaco qualifying, session 9975.
 https://openf1.org/#location
+
+Yokohama road alignment, waterways, streets and building footprints
+© OpenStreetMap contributors
+https://www.openstreetmap.org/copyright
+https://download.geofabrik.de/asia/japan/kanto.html
+The adapted databases are distributed as yokohama-route.json and
+yokohama-city.json under the Open Database License 1.0.
+https://opendatacommons.org/licenses/odbl/1-0/

@@ -9,7 +9,7 @@
 <title>APEX / SUZUKA</title>
 <link rel="preload" href="exo.ttf" as="font" crossorigin>
 <link rel="preload" href="barlow.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=10.51">
+<link rel="stylesheet" href="style.css?v=10.53">
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -175,7 +175,13 @@
 </dialog>
 <script>
 const chosenTrack=new URLSearchParams(location.search).get('course')
-if(chosenTrack==='c1'){
+if(chosenTrack==='yokohama'){
+ document.body.classList.add('night','yokohama')
+ document.title='APEX / YOKOHAMA'
+ document.querySelector('h1').textContent='YOKOHAMA'
+ document.querySelector('.circuit').innerHTML='<span class="flag"></span>首都高 横浜環状ルート<b class="lap-label">湾岸線</b>'
+ document.querySelector('.course').innerHTML='<canvas id="outline" width="320" height="144"></canvas><span>18.756<small>KM</small></span><span>NIGHT<small>01 LAP</small></span><span id="engineSpec">2.6 L<small>I6 TURBO</small></span>'
+}else if(chosenTrack==='c1'){
  document.body.classList.add('night')
  document.title='APEX / TOKYO C1'
  document.querySelector('h1').innerHTML='TOKYO <em>C1</em>'
@@ -188,7 +194,7 @@ if(chosenTrack==='c1'){
  document.querySelector('.circuit').innerHTML='<span class="flag"></span>モナコ市街地コース<b class="lap-label">01 LAP</b>'
  document.querySelector('.course').innerHTML='<canvas id="outline" width="320" height="144"></canvas><span>3.337<small>KM</small></span><span>19<small>TURNS</small></span><a id="relief" href="elevation/monaco.html?v=10.48" aria-label="モナコの各コーナーの高低差と勾配を見る"><b id="rise"></b><small>高低差 ↗</small></a>'
 }
-if(chosenTrack==='c1'||chosenTrack==='monaco'){
+if(chosenTrack==='c1'||chosenTrack==='monaco'||chosenTrack==='yokohama'){
  const credit=document.createElement('a')
  credit.id='osm';credit.href='https://www.openstreetmap.org/copyright';credit.target='_blank';credit.rel='noopener'
  credit.textContent='© OpenStreetMap contributors'
@@ -198,5 +204,5 @@ function failed(){if(document.querySelector('#start').disabled) document.querySe
 window.addEventListener('unhandledrejection',failed)
 window.addEventListener('error',failed)
 </script>
-<script type="module" src="app.js?v=10.51"></script>
+<script type="module" src="app.js?v=10.53"></script>
 </body></html>
