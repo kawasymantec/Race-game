@@ -9,7 +9,7 @@
 <title>APEX / SUZUKA</title>
 <link rel="preload" href="exo.ttf" as="font" crossorigin>
 <link rel="preload" href="barlow.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=10.48">
+<link rel="stylesheet" href="style.css?v=10.50">
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -33,7 +33,7 @@
 <button id="changeCar" aria-haspopup="dialog" aria-controls="garage"><svg viewBox="0 0 24 24"><path d="M3 12l2-5q.4-1 2-1h10q1.6 0 2 1l2 5v6H3zM3 12h18M6 15h2m8 0h2M5 18v2m14-2v2"/></svg><span>車種選択</span><b id="currentCar"></b><svg><use href="#arrow"/></svg></button>
 <nav><button id="sound" aria-label="音声" aria-pressed="true"><svg><use href="#speaker"/></svg></button>
 <button id="transmission">変速<span id="gearbox">AT</span></button>
-<button id="help" aria-label="操作ガイド"><svg><use href="#controller"/></svg><span>操作ガイド</span></button></nav>
+<button id="help" aria-label="設定・操作ガイド" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 2-.6 2.6-2 .9-2.5-.9-2.1 3.6 1.9 1.9v3.8l-1.9 1.9 2.1 3.6 2.5-.9 2 .9.6 2.6h4l.6-2.6 2-.9 2.5.9 2.1-3.6-1.9-1.9v-3.8l1.9-1.9-2.1-3.6-2.5.9-2-.9L14 2Z"/><circle cx="12" cy="12" r="3.4"/></svg><span>設定・操作</span></button></nav>
 </header>
 <article>
 <div id="discipline" role="group" aria-label="走行モード">
@@ -161,8 +161,15 @@
 </section>
 <dialog id="panel">
  <div id="panelHeading"><div class="label"><i></i><span id="sub"></span></div><h2 id="title"></h2></div>
+ <button id="lineSetting" type="button" role="switch" aria-checked="true" aria-labelledby="lineName" aria-describedby="lineDetail" hidden>
+  <span class="lineCopy">
+   <span id="lineName">走行ライン<small>タイムアタック専用</small></span>
+   <span id="lineDetail"><span>走行</span><span>減速予告</span><span>ブレーキ開始</span></span>
+  </span>
+  <span class="lineSwitch" aria-hidden="true"><b>ON</b><i></i></span>
+ </button>
  <div id="desc"></div>
- <button class="primary" id="resume"><span id="action"></span><svg><use href="#arrow"/></svg></button>
+ <button class="primary" id="resume" autofocus><span id="action"></span><svg><use href="#arrow"/></svg></button>
  <div class="pause-actions"><button id="openPhoto" hidden><svg><use href="#camera"/></svg>フォトモード</button><button id="recoverPause" hidden>コース復帰　+2秒</button></div>
  <div class="other"><button id="retry">リスタート</button><button id="quit">タイトルへ</button></div>
 </dialog>
@@ -191,5 +198,5 @@ function failed(){if(document.querySelector('#start').disabled) document.querySe
 window.addEventListener('unhandledrejection',failed)
 window.addEventListener('error',failed)
 </script>
-<script type="module" src="app.js?v=10.48"></script>
+<script type="module" src="app.js?v=10.50"></script>
 </body></html>
