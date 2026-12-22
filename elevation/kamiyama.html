@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1017">
+<link rel="icon" href="data:,">
+<title>APEX / KAMIYAMA ｜ 上山ヒルサーキットの標高と勾配</title>
+<link rel="stylesheet" href="profile.css?v=10.63">
+</head>
+<body>
+<header><b><i>APEX</i>KAMIYAMA</b><a class="play" href="../?course=kamiyama">ゲームを開く　›</a></header>
+<main>
+<div class="top">
+ <div><h1>上山ヒルサーキットの高低差</h1><p>横浜市緑区　3.794 km　時計回り</p></div>
+ <strong id="total"></strong>
+</div>
+<section id="viewer" aria-label="路面の縦断図">
+ <figure>
+  <svg id="map" role="img" aria-label="コース上で選んだ位置">
+   <path id="track" stroke="#b1c4d3" stroke-width="23" fill="none"/>
+   <path id="arc" stroke="#ff534e" stroke-width="38" fill="none" stroke-linecap="round"/>
+   <circle r="36" id="point" fill="#fa322d" stroke="#fff" stroke-width="12"/>
+  </svg>
+  <div class="readings">
+   <div class="location"><b id="name"></b><a href="#turns" id="list">区間一覧 ↓</a></div>
+   <div class="metrics">
+    <div>スタートから<output id="distance"></output></div>
+    <div>推定標高<output id="height"></output></div>
+    <div>縦断勾配<output id="slope"></output></div>
+   </div>
+   <div id="summary"></div>
+  </div>
+ </figure>
+ <div id="plot">
+  <svg id="graph" aria-hidden="true"></svg>
+  <input aria-label="スタートからの距離（メートル）" type="range" min="0" step="1" id="position">
+ </div>
+ <nav aria-label="注目地点"></nav>
+ <div class="legend"><span>グラフをなぞって地点を選択</span><span><i class="pos"></i>上り<i class="neg"></i>下り</span></div>
+</section>
+<section id="turns">
+ <div class="title"><h2>区間別の標高と勾配</h2><a href="kamiyama-corners.csv?v=10.63" download>CSV ↓</a></div>
+ <p>行を選ぶと、その区間で最も勾配が急な地点を表示します。表の標高差は「出口 − 入口」、グラフ上の区間内の高低差は「最高 − 最低」です。</p>
+ <table>
+  <thead><tr><th>区間</th><th>標高（m）<span>入口 → 出口</span></th><th>標高差</th><th>平均勾配</th><th>最急勾配</th></tr></thead>
+  <tbody id="corners"></tbody>
+ </table>
+ <div class="exports"><a href="kamiyama-profile.csv?v=10.63" download>全周の標高・勾配データ（1 m 間隔） CSV ↓</a></div>
+</section>
+</main>
+<footer>
+ <h2>データの読み方</h2>
+ <p>国土地理院の<a href="https://maps.gsi.go.jp/development/ichiran.html">標高タイル（DEM5A）</a>を道路中心線に沿って補間し、路面の細かな誤差を平滑化した推定値です。ゲーム内と同じ1 m間隔で表示します。交差点の曲率や道幅は競技用に調整しています。</p>
+ <p>勾配は水平方向の進行距離に対する高さの変化率です。地図 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>　<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></p>
+</footer>
+<script src="kamiyama-data.js?v=10.63"></script>
+<script src="profile.js?v=10.63"></script>
+</body>
+</html>

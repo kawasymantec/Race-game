@@ -9,7 +9,7 @@
 <title>APEX / SUZUKA</title>
 <link rel="preload" href="exo.ttf" as="font" crossorigin>
 <link rel="preload" href="barlow.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=10.62">
+<link rel="stylesheet" href="style.css?v=10.63">
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -193,16 +193,23 @@ if(chosenTrack==='yokohama'){
  document.querySelector('h1').textContent='MONACO'
  document.querySelector('.circuit').innerHTML='<span class="flag"></span>モナコ市街地コース<b class="lap-label">01 LAP</b>'
  document.querySelector('.course').innerHTML='<canvas id="outline" width="320" height="144"></canvas><span>3.337<small>KM</small></span><span>19<small>TURNS</small></span><a id="relief" href="elevation/monaco.html?v=10.48" aria-label="モナコの各コーナーの高低差と勾配を見る"><b id="rise"></b><small>高低差 ↗</small></a>'
+}else if(chosenTrack==='kamiyama'){
+ document.body.classList.add('kamiyama')
+ document.title='APEX / KAMIYAMA'
+ document.querySelector('h1').textContent='KAMIYAMA'
+ document.querySelector('.circuit').innerHTML='<span class="flag"></span>上山ヒルサーキット<b class="lap-label">夕暮れ</b>'
+ document.querySelector('.course').innerHTML='<canvas id="outline" width="320" height="144"></canvas><span>3.794<small>KM</small></span><span>DUSK<small>01 LAP</small></span><a id="relief" href="elevation/kamiyama.html?v=10.63" aria-label="上山の各コーナーの高低差と勾配を見る"><b id="rise"></b><small>高低差 ↗</small></a>'
 }
-if(chosenTrack==='c1'||chosenTrack==='monaco'||chosenTrack==='yokohama'){
+if(chosenTrack==='kamiyama'||chosenTrack==='c1'||chosenTrack==='monaco'||chosenTrack==='yokohama'){
  const credit=document.createElement('a')
  credit.id='osm';credit.href='https://www.openstreetmap.org/copyright';credit.target='_blank';credit.rel='noopener'
  credit.textContent='© OpenStreetMap contributors'
+ if(chosenTrack==='kamiyama')credit.textContent+=' · 標高・写真　国土地理院'
  document.querySelector('#home').append(credit)
 }
 function failed(){if(document.querySelector('#start').disabled) document.querySelector('#start-text').textContent='読み込めませんでした。再読み込みしてください'}
 window.addEventListener('unhandledrejection',failed)
 window.addEventListener('error',failed)
 </script>
-<script type="module" src="app.js?v=10.62"></script>
+<script type="module" src="app.js?v=10.63"></script>
 </body></html>

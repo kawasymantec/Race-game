@@ -69,3 +69,20 @@ https://download.geofabrik.de/asia/japan/kanto.html
 The adapted databases are distributed as yokohama-route.json and
 yokohama-city.json under the Open Database License 1.0.
 https://opendatacommons.org/licenses/odbl/1-0/
+
+Kamiyama Hill Circuit
+Roads and buildings © OpenStreetMap contributors
+https://www.openstreetmap.org/copyright
+https://download.geofabrik.de/asia/japan/kanto.html
+The adapted databases are distributed as kamiyama-route.json and
+kamiyama-city.json under the Open Database License 1.0.
+https://opendatacommons.org/licenses/odbl/1-0/
+
+出典　国土地理院　標高タイル（DEM5A）、全国最新写真（シームレス）を加工
+Elevation and land cover estimates derived from GSI Maps, Japan.
+https://maps.gsi.go.jp/development/ichiran.html
+
+kamiyama-sky.hdr — Kloppenheim 06 Pure Sky
+Greg Zaal and Jarod Guest, Poly Haven (CC0)
+https://polyhaven.com/a/kloppenheim_06_puresky
+https://creativecommons.org/publicdomain/zero/1.0/
