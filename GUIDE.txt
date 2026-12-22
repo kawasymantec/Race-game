@@ -1,9 +1,13 @@
-APEX / SUZUKA + TOKYO C1 + MONACO + YOKOHAMA + KAMIYAMA　第10.65版
+APEX / SUZUKA + TOKYO C1 + MONACO + YOKOHAMA + KAMIYAMA　第10.66版
 
 WebGL 2 対応ブラウザで遊べます。
 横画面推奨。スタートシグナルが消えたら GAS で発進します。無操作では発進しません。
 
 タイトル画面上部の「コース選択」から、鈴鹿、首都高 C1、モナコ、首都高 横浜環状ルート、上山ヒルサーキットを選べます。5コースともタイムアタックと自車を含む6台のレースに対応し、ベストタイムと最高順位は車種とコースの組み合わせごとに保存します。
+
+第10.66版では、上山ヒルサーキットに萬蔵寺の二重の山門と石段、上山町公園の公衆トイレや階段、白い歩道柵を再現しました。フォレオ前の長坂を含む18か所に、横浜市営バスの丸い標識をモデルにしたバス停を設置しました。停留所の位置や案内表示はゲーム用の近似で、時刻表は模様で表現しています。
+
+夕方の路面と日陰を明るくし、歩道、塀、擁壁、電柱の質感を調整しました。白線と横断歩道には塗装のかすれ、縁石には苔や汚れ、角の欠けを加えました。住宅の塀と80系VOXYのフロントガラス上端でちらつきの原因になっていた面の重なりを修正し、南公園の先の急カーブでは矢印標識2枚を擁壁から離しました。
 
 第10.65版では、上山ヒルサーキットの沿道にある住宅154軒に、ブロック塀や生垣、門柱を配置しました。上山町南公園から切り返しまで、右側の石積みと高台の住宅、左側の段違いの駐車場を再現しました。四季の森フォレオの丸いガラス面を長坂交差点の中原街道側へ移し、すき家、吉野家、丸亀製麺を追加しました。交差点には横三灯式の信号と歩行者用信号を設置し、店舗の看板が遠くでちらつく原因になっていた下地の重なりを解消しました。
 
@@ -209,6 +213,11 @@ Poly Haven の CC0 素材を使用しています。
 https://polyhaven.com/a/table_mountain_1_puresky
 路面の色と粗さ、細かい凹凸、芝生
 https://polyhaven.com/a/clean_asphalt
+https://polyhaven.com/a/asphalt_04
+https://polyhaven.com/a/concrete_pavement_02
+https://polyhaven.com/a/concrete_wall_006
+https://polyhaven.com/a/concrete_wall_009
+https://polyhaven.com/a/concrete_block_wall_02
 https://polyhaven.com/a/asphalt_track
 https://polyhaven.com/a/grass_ground
 砂利、乾いた草、樹木のモデル（Blender で事前に描画して使用）
