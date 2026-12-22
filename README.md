@@ -4,6 +4,10 @@
 
 昼の鈴鹿サーキット、夜の首都高 C1、昼のモナコ市街地、夜の首都高 横浜環状ルートを走る非公式のレースゲームです。WebGL 2 対応のブラウザで、横画面でのプレイをおすすめします。
 
+第10.54版で白いスズキ キャリイ KC（DA16T）を追加しました。タイトル画面の「車種選択」から CARRY を選びます。標準キャブで荷台は空です。4WDを接続した状態で走ります。変速を MT にすると5速を手動で選べます。AT では同じ5段を自動で変速します。フォトモードの「荷台」であおりと荷台の床を上から確認できます。
+
+キャリイで走る　[鈴鹿](https://kawasymantec.github.io/Race-game/?course=suzuka&car=carry)　｜　[首都高 C1](https://kawasymantec.github.io/Race-game/?course=c1&car=carry)　｜　[モナコ](https://kawasymantec.github.io/Race-game/?course=monaco&car=carry)　｜　[横浜](https://kawasymantec.github.io/Race-game/?course=yokohama&car=carry)
+
 [VOXY で鈴鹿を走る](https://kawasymantec.github.io/Race-game/?course=suzuka&car=voxy)　｜　[VOXY で首都高 C1 を走る](https://kawasymantec.github.io/Race-game/?course=c1&car=voxy)
 
 [80系 ZS 煌で鈴鹿を走る](https://kawasymantec.github.io/Race-game/?course=suzuka&car=voxy80)　｜　[80系 ZS 煌で首都高 C1 を走る](https://kawasymantec.github.io/Race-game/?course=c1&car=voxy80)
@@ -106,7 +110,9 @@
 
 第10.13版では、VOXY の下段ヘッドライトに曲面の反射板、プロジェクターと透明カバーを組み込みました。横から見たカバーの幅を詰めて後端を立て、上段との間のボディ色の帯を調整しました。ドアミラーは上面から外側まで丸みを持たせ、ウインカーと鏡面、黒い台座を作り直しました。サイドの窓下からスライドドアのレールにかけての外板、走行特性、操作方法は前回と同じです。
 
-タイトルの「車種選択」で FORMULA V8、APEX GT、VOXY ZS（70系 前期型）、VOXY ZS 煌（80系 前期型）から1台を選べます。全4コースで4車種すべてを使えます。レースでは選んだ車種が6台並びます。前回の選択はコースごとに記憶します。以前の記録は鈴鹿の FORMULA V8 と首都高の APEX GT に引き継ぎます。
+タイトルの「車種選択」で FORMULA V8、APEX GT、VOXY ZS（70系 前期型）、VOXY ZS 煌（80系 前期型）、CARRY（スズキ キャリイ KC）から1台を選べます。全4コースで5車種すべてを使えます。レースでは選んだ車種が6台並びます。前回の選択はコースごとに記憶します。以前の記録は鈴鹿の FORMULA V8 と首都高の APEX GT に引き継ぎます。
+
+キャリイはスズキの主要諸元表を基に、全長3,395 mm、全幅1,475 mm、全高1,765 mm、ホイールベース1,905 mm、車両重量780 kgの仕様に合わせました。直列3気筒658 ccのエンジン音は合成音です。駆動力の配分、空荷での荷重移動やタイヤの特性はゲーム用の近似です。2WDへの切り替えや荷物の積み降ろしはできません。
 
 VOXY の2車種は70系前期の ZS（ZRR70W）と80系前期の ZS 煌（ZRR80W）がモデルです。どちらも前輪駆動で、標準は無段変速の CVT です。タイトル画面の「変速」で「7速」に切り替えると、− と ＋（キーボードでは Q と E）で変速できます。2.0 L 直列4気筒の音は合成音です。加速やカーブでの車体の傾きはゲーム用に推定した値です。
 

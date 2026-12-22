@@ -409,12 +409,12 @@ dialog::backdrop{background:#02091296}
 .garageHeading{display:flex;justify-content:space-between;align-items:center}
 #garage h2{font:800 clamp(19px,2vw,28px)/1.2 sans-serif;margin:8px 0 0;letter-spacing:.065em}
 #closeGarage{padding:0;border-radius:50%}
-#carList{margin-top:clamp(14px,2.5vh,26px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(7px,1vw,15px)}
+#carList{margin-top:clamp(14px,2.5vh,26px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(7px,1vw,15px)}
 #carList button{display:block;text-align:left;position:relative;isolation:isolate;padding:0;min-width:0;min-height:0;background:linear-gradient(#263445,#5d6d7d 43%,#1b2635 68%,#151d2a);border:1px solid #c6dbf24d;border-radius:9px;overflow:hidden}
 #carList button::before{content:"";position:absolute;background:radial-gradient(closest-side,#000c,transparent);width:87%;height:17%;top:46%;left:7%;transform:rotate(-6deg);z-index:-1}
 #carList img{width:100%;height:auto;display:block;margin-top:6%;filter:drop-shadow(0 5px 4px #050a1166);transition:transform .18s}
 #carList button[aria-pressed=true]{border-color:#ff514e;box-shadow:inset 0 0 0 1px #ff514e}
-#carList .carCopy{display:flex;flex-direction:column;padding:clamp(10px,1.6vw,20px);gap:5px}
+#carList .carCopy{display:flex;flex-direction:column;padding:clamp(8px,1.13vw,14px);gap:5px}
 #carList .carType{color:#c9d7e9;font-size:clamp(10px,.95vw,13px);letter-spacing:.075em}
 #carList strong{font:italic 900 clamp(14px,1.76vw,25px)/1.28 Exo,"Hiragino Sans","Yu Gothic",sans-serif;white-space:nowrap;letter-spacing:-.01em}
 #carList small{font:700 clamp(10px,1.1vw,14px)/1.4 Barlow,sans-serif;letter-spacing:.075em;color:#c7d5e5}
@@ -432,7 +432,9 @@ dialog::backdrop{background:#02091296}
  #garage h2{font-size:18px;margin:0}#garage .label{font-size:11px}
  .garageHeading>div{display:flex;align-items:center;gap:18px}
  #garage p{margin-top:8px;font-size:11px}#carList .carCopy{padding:8px clamp(6px,1vw,12px);gap:2px}
- #carList small{letter-spacing:.025em}
+ #carList small{letter-spacing:0;font-size:clamp(8px,1.22vw,10px)}
+ #carList .carType{letter-spacing:0;font-size:clamp(9px,1.32vw,11px)}
+ #carList strong{font-size:clamp(11px,1.78vw,16px)}
  #carList img{margin-top:16px}
  #carList .equipped{top:6px;right:6px;font-size:10px;padding:3px 5px}
  #closeGarage{min-width:35px;min-height:35px}
@@ -444,7 +446,7 @@ dialog::backdrop{background:#02091296}
  #changeCar svg:first-child,#changeCar svg:last-child{display:block}
  #changeCar #currentCar{margin-left:auto;border:none}
  #carList{grid-template-columns:1fr;gap:10px}
- #carList button{display:grid;grid-template-columns:44% 56%;align-items:center;gap:0;background:linear-gradient(100deg,#4d5c70,#212f3e 49%,#172130);min-height:min(14.5vh,136px)}
+ #carList button{display:grid;grid-template-columns:44% 56%;align-items:center;gap:0;background:linear-gradient(100deg,#4d5c70,#212f3e 49%,#172130);min-height:min(12.4dvh,120px)}
  #carList img{width:100%;margin:0}
  #carList button::before{width:40%;top:62%;left:4%}
  #carList .equipped{top:6px;left:6px;right:auto;font-size:10px;padding:3px 6px}
