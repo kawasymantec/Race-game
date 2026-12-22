@@ -4,6 +4,8 @@
 
 昼の鈴鹿サーキット、夜の首都高 C1、昼のモナコ市街地、夜の首都高 横浜環状ルートを走る非公式のレースゲームです。WebGL 2 対応のブラウザで、横画面でのプレイをおすすめします。
 
+第10.55版ではキャリイと APEX GT の前後のナンバープレートを修正しました。文字のすぐ裏に重なっていた台座を奥に移し、斜めから見たときやカメラが離れたときのちらつきを抑えました。対戦車にも同じ修正を適用しています。
+
 第10.54版で白いスズキ キャリイ KC（DA16T）を追加しました。タイトル画面の「車種選択」から CARRY を選びます。標準キャブで荷台は空です。4WDを接続した状態で走ります。変速を MT にすると5速を手動で選べます。AT では同じ5段を自動で変速します。フォトモードの「荷台」であおりと荷台の床を上から確認できます。
 
 キャリイで走る　[鈴鹿](https://kawasymantec.github.io/Race-game/?course=suzuka&car=carry)　｜　[首都高 C1](https://kawasymantec.github.io/Race-game/?course=c1&car=carry)　｜　[モナコ](https://kawasymantec.github.io/Race-game/?course=monaco&car=carry)　｜　[横浜](https://kawasymantec.github.io/Race-game/?course=yokohama&car=carry)
