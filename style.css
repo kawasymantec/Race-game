@@ -613,6 +613,10 @@ dialog::backdrop{background:#02091296}
  #introBars{width:58vw}
  #introName{font-size:6.55vw}
  #introCaption{bottom:max(10vh,var(--bottom))}
+ #raceIntro.dockView #introCaption{top:var(--top);bottom:auto}
+ #raceIntro.dockView .introLine{font-size:min(3.7vw,19px)}
+ #raceIntro.dockView #introBars{width:min(51vw,265px)}
+ #raceIntro.dockView::before{background:linear-gradient(#020714a8,transparent 22% 82%,#03091254)}
 }
 @media(orientation:landscape){
  #raceIntro.gridView #introCaption{top:var(--top);bottom:auto}
