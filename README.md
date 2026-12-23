@@ -6,11 +6,15 @@
 
 昼の鈴鹿サーキット、夜の首都高 C1、昼のモナコ市街地、夜の首都高 横浜環状ルート、夕暮れの上山ヒルサーキットを走る非公式のレースゲームです。WebGL 2 対応のブラウザで、横画面でのプレイをおすすめします。
 
+第10.73版では、四季の森フォレオ前の長坂交差点を作り直しました。上山コースの約2.79 km地点です。中原街道の両方向で交差点に入る側を3車線、出る側を2車線にし、赤い舗装の範囲、矢印、停止線、三角形の斜線帯を描き分けました。4本の横断歩道と歩道の位置はOpenStreetMapを基にしています。道路幅や白線の間隔は参考写真からの推定を含みます。
+
+スタートとフィニッシュの看板は、遠くから見たときに暗い裏板が赤い背景や市松模様を隠しにくいよう、表示面の描画を調整しました。
+
 第10.72版では、上山の宮の下から上山町までの県道109号を上下合わせて5車線にしました。宮の下側は進行方向が2車線、対向が右折専用を含む3車線です。セブン‐イレブン前から中央の斜線帯が緩やかに移り、上山町側では進行方向が右折専用を含む3車線、対向が2車線になります。
 
 斜線帯には白い反射帯付きの赤いポールを58本並べました。両方向の矢印、停止線、横断歩道も新しい車線に合わせています。上下線の位置はOpenStreetMapを基にしました。舗装幅やポールの間隔は参考写真からの推定を含みます。
 
-上山の地図データは © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) の提供です。[経路](kamiyama-route.json)、[街区](kamiyama-city.json)、[県道109号の位置データ](kamiyama-109.json) を [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) で配布します。道路の形状は[国土地理院の全国最新写真](https://maps.gsi.go.jp/development/ichiran.html)も参考にしました。
+上山の地図データは © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) の提供です。[経路](kamiyama-route.json)、[街区](kamiyama-city.json)、[県道109号の位置データ](kamiyama-109.json)、[長坂交差点の位置データ](kamiyama-nagasaka.json) を [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) で配布します。道路の形状は[国土地理院の全国最新写真](https://maps.gsi.go.jp/development/ichiran.html)も参考にしました。
 
 第10.71版では、上山の全景を映すときの描画負荷を減らしました。全周が見える構図と約6秒のズームはそのままです。上空では遠くの建物や車の細部を簡略化し、スターティンググリッドへ近づくにつれて元のモデルに戻します。
 
