@@ -9,7 +9,7 @@
 <title>APEX / SUZUKA</title>
 <link rel="preload" href="exo.ttf" as="font" crossorigin>
 <link rel="preload" href="barlow.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=10.88">
+<link rel="stylesheet" href="style.css?v=10.89">
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -204,7 +204,7 @@ if(chosenTrack==='yokohama'){
  document.title='APEX / KAMIYAMA'
  document.querySelector('h1').textContent='KAMIYAMA'
  document.querySelector('.circuit').innerHTML='<span class="flag"></span>上山ヒルサーキット<b class="lap-label">夕暮れ</b>'
- document.querySelector('.course').innerHTML='<canvas id="outline" width="320" height="144"></canvas><span>3.794<small>KM</small></span><span>DUSK<small>01 LAP</small></span><a id="relief" href="elevation/kamiyama.html?v=10.88" aria-label="上山の各コーナーの高低差と勾配を見る"><b id="rise"></b><small>高低差 ↗</small></a>'
+ document.querySelector('.course').innerHTML='<canvas id="outline" width="320" height="144"></canvas><span>3.794<small>KM</small></span><span>DUSK<small>01 LAP</small></span><a id="relief" href="elevation/kamiyama.html?v=10.89" aria-label="上山の各コーナーの高低差と勾配を見る"><b id="rise"></b><small>高低差 ↗</small></a>'
 }
 if(chosenTrack==='kamiyama'||chosenTrack==='c1'||chosenTrack==='monaco'||chosenTrack==='yokohama'){
  const credit=document.createElement('a')
@@ -217,5 +217,5 @@ function failed(){if(document.querySelector('#start').disabled) document.querySe
 window.addEventListener('unhandledrejection',failed)
 window.addEventListener('error',failed)
 </script>
-<script type="module" src="app.js?v=10.88"></script>
+<script type="module" src="app.js?v=10.89"></script>
 </body></html>
