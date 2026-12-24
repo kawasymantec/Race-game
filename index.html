@@ -9,7 +9,7 @@
 <title>APEX / SUZUKA</title>
 <link rel="preload" href="exo.ttf" as="font" crossorigin>
 <link rel="preload" href="barlow.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css?v=10.89">
+<link rel="stylesheet" href="style.css?v=10.90">
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -46,6 +46,7 @@
 <a id="relief" href="elevation/?v=8" aria-label="各コーナーの高低差と勾配を見る"><b id="rise"></b><small>高低差 ↗</small></a></div>
 </article>
 <footer>
+<span id="fps" hidden><b>–</b> FPS</span>
 <button class="primary" id="start" disabled><span id="start-text">読み込み中</span><svg><use href="#arrow"/></svg></button>
 <div class="best">
  <div id="bestMark"><svg aria-hidden="true"><use id="recordIcon" href="#trophy"/></svg></div>
@@ -166,8 +167,14 @@
  <button class="primary" id="restartLight">軽量モードで開き直す<svg><use href="#arrow"/></svg></button>
 </dialog>
 <dialog id="panel">
- <div id="panelHeading"><div class="label"><i></i><span id="sub"></span></div><h2 id="title"></h2></div>
- <button id="lineSetting" type="button" role="switch" aria-checked="true" aria-labelledby="lineName" aria-describedby="lineDetail" hidden>
+ <div id="panelHeading">
+  <div class="label"><i></i><span id="sub"></span></div><h2 id="title"></h2>
+  <button id="fpsSetting" class="displaySetting" type="button" role="switch" aria-checked="false" aria-labelledby="fpsName" aria-describedby="fpsDetail" hidden>
+   <span id="fpsName">FPS表示</span><small id="fpsDetail">1秒あたりの描画回数</small>
+   <span class="lineSwitch" aria-hidden="true"><b>OFF</b><i></i></span>
+  </button>
+ </div>
+ <button id="lineSetting" class="displaySetting" type="button" role="switch" aria-checked="true" aria-labelledby="lineName" aria-describedby="lineDetail" hidden>
   <span class="lineCopy">
    <span id="lineName">走行ライン<small>タイムアタック専用</small></span>
    <span id="lineDetail"><span>走行</span><span>減速予告</span><span>ブレーキ開始</span></span>
@@ -204,7 +211,7 @@ if(chosenTrack==='yokohama'){
  document.title='APEX / KAMIYAMA'
  document.querySelector('h1').textContent='KAMIYAMA'
  document.querySelector('.circuit').innerHTML='<span class="flag"></span>上山ヒルサーキット<b class="lap-label">夕暮れ</b>'
- document.querySelector('.course').innerHTML='<canvas id="outline" width="320" height="144"></canvas><span>3.794<small>KM</small></span><span>DUSK<small>01 LAP</small></span><a id="relief" href="elevation/kamiyama.html?v=10.89" aria-label="上山の各コーナーの高低差と勾配を見る"><b id="rise"></b><small>高低差 ↗</small></a>'
+ document.querySelector('.course').innerHTML='<canvas id="outline" width="320" height="144"></canvas><span>3.794<small>KM</small></span><span>DUSK<small>01 LAP</small></span><a id="relief" href="elevation/kamiyama.html?v=10.90" aria-label="上山の各コーナーの高低差と勾配を見る"><b id="rise"></b><small>高低差 ↗</small></a>'
 }
 if(chosenTrack==='kamiyama'||chosenTrack==='c1'||chosenTrack==='monaco'||chosenTrack==='yokohama'){
  const credit=document.createElement('a')
@@ -217,5 +224,5 @@ function failed(){if(document.querySelector('#start').disabled) document.querySe
 window.addEventListener('unhandledrejection',failed)
 window.addEventListener('error',failed)
 </script>
-<script type="module" src="app.js?v=10.89"></script>
+<script type="module" src="app.js?v=10.90"></script>
 </body></html>

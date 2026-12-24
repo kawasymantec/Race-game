@@ -624,18 +624,42 @@ dialog::backdrop{background:#02091296}
  #raceIntro.gridView #introName{font-size:clamp(19px,min(3vw,4.8vh),53px)}
 }
 
-/* Time attack settings share a switch in the guide and pause menus. */
+/* Count only live game frames. Keep the readout out of the touch targets. */
+#fps{
+ position:absolute;right:0;pointer-events:none;display:flex;align-items:baseline;justify-content:center;
+ min-width:68px;gap:5px;padding:4px 8px 5px;border-radius:5px;background:#08101bde;
+ color:#83e3fa;font:700 12px/1 Barlow,sans-serif;letter-spacing:.05em;text-shadow:none;
+}
+#fps b{color:#fff;font-size:16px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+#home #fps{bottom:calc(100% + 7px)}
+#hud #fps{top:calc(100% + 6px)}
+#raceIntro #fps{right:var(--right);top:calc(var(--top) + 50px)}
+#finish #fps{left:var(--left);right:auto;bottom:var(--bottom)}
+@media(orientation:portrait){
+ #hud:has(#fps:not([hidden])) #approach{top:calc(max(3.8vh,env(safe-area-inset-top)) + 80px)}
+ #finish #fps{top:var(--top);bottom:auto}
+}
+
+/* Display switches in the settings and pause menus. */
 #panel.settings[open]{display:flex;flex-direction:column;overflow:hidden}
 #panel.settings #desc{overflow:auto;overscroll-behavior:contain;min-height:48px}
 #panel.settings #desc,#panel.settings #desc *{touch-action:pan-y}
 #panel.settings h2{font-size:clamp(20px,4.1vh,29px);font-style:normal}
 #panel.settings #resume,#panel.settings #panelHeading{flex:none}
 #panel.settings .other,#panel.settings .pause-actions{display:none}
-#lineSetting{
+.displaySetting{
  width:100%;min-height:64px;flex:none;padding:10px 12px;justify-content:space-between;
  letter-spacing:0;border:1px solid #ffffff29;background:#060d17ad;text-align:left;
 }
-#lineSetting[aria-checked=true]{border-color:#56d9f760;background:linear-gradient(100deg,#092538b0,#0d1725)}
+.displaySetting[aria-checked=true]{border-color:#56d9f760;background:linear-gradient(100deg,#092538b0,#0d1725)}
+#fpsSetting{min-height:44px;padding-block:8px;font-size:15px;gap:8px;white-space:nowrap}
+#fpsDetail{font-size:11px;line-height:1.3;color:#b5c6db;margin-right:auto;white-space:normal}
+#panel.settings #fpsSetting{margin-bottom:7px}
+#panel:not(.settings):not(.results) #panelHeading{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px}
+#panel:not(.settings):not(.results) #title{font-size:min(9.5vw,clamp(26px,5.7vh,46px))}
+#panel:not(.settings) #panelHeading .label{grid-column:1/-1}
+#panel:not(.settings) #fpsSetting{width:auto;padding-inline:10px;font-size:13px;gap:10px}
+#panel:not(.settings) #fpsDetail{display:none}
 .lineCopy{display:grid;gap:8px}
 #lineName,#lineDetail,#lineDetail span,.lineSwitch{display:flex;align-items:center}
 #lineName{font-size:15px;gap:9px;line-height:1.2}
@@ -654,6 +678,7 @@ dialog::backdrop{background:#02091296}
 @media(max-height:460px){
  #panel:not(.results){padding-block:11px}
  #panel:not(.results) h2{margin:.14em 0 .32em}
+ #panel:not(.settings) #fpsSetting{margin-bottom:5px}
  #lineSetting{min-height:52px;padding:7px 10px}
  .lineCopy{gap:5px}
  #panel:not(.results) #desc{margin:6px 0 9px}
@@ -666,7 +691,8 @@ dialog::backdrop{background:#02091296}
  #panel:not(.settings) #lineSetting:not([hidden])+#desc div{border:0}
 }
 @media(max-width:425px){
- #lineSetting{padding-inline:9px;gap:4px}
+ .displaySetting{padding-inline:9px;gap:4px}
+ #fpsDetail{font-size:10px}
  #lineDetail{font-size:10px;gap:6px}
  #lineName{font-size:14px;gap:6px}
  .lineSwitch{gap:4px}
